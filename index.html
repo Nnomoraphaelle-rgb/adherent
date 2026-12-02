@@ -1,0 +1,76 @@
+<DOCTYPE html>
+    <html lang="fr">
+        <head>
+            <meta charset="UTL-8">
+            <title>Adherents-Bibliotheque</title>
+            <link rel="stylesheet" href="style.css">
+        </head>
+        <body>
+            <h1>Adherents de la Bibliotheque</h1>
+                <a href="index.html"><button> Retour aux livres</button></a>
+            <div class="boite>"
+            <h2 un adherent</h2>
+                <input type="text" id="nom"placeholder="Nom de l'adherent">
+                <input type="text" id="prenom"placeholder="prenom de l'adherent">
+                <input type="text" id="telephone"placeholder="Telephone">
+                <input type="text" id="email"placeholder="Email">
+                <section id="typeAbonnement">
+                    <option value="Etudiant">Etudiant</option>
+                    <option value="Ensegnant">Enseignant</option>
+                    <option value="Enfant">Enfant</option>
+                    <option value="Adulte">Adulte</option>
+                </section>
+                <button onclick="ajouterAdherent()">Ajouter l'adherent</button>
+                <div class="boite">
+                    <h2>Rechecher</h2>
+                    <input type="text" id="rechercher" placeholder="Rechercher un nom..." oninput="afficherAdherents()">
+                <section id="filtretype" onchange="afficherAdherents()">
+                    <option value="Tous">Tous les types</option>
+                    <option value="Etudiant">Etudiant</option>
+                    <option value="Enseignant">Enseignant</option>
+                    <option value="Enfant">Enfant</option>
+                    <option value="Adulte">Adulte</option>
+                </section>
+                </div>
+                <div class="boite">
+                    <h2>Liste des adherents</h2>
+                    <ul id="liste"></ul>
+                </div>
+                <script>
+                    let adherents=[];
+                    fontionerAdherent(){
+                        let Nom=document.getElementById("nom").value;
+                        let prenom=documentELementsById("prenom").value;
+                        let telephone=documentELementsById("telephone").value;
+                        let email=document.getElementsById("email").value;
+                        let type=document.getElementsById("type").value;
+                        if (nom==||prenom== "") {
+                            alert("Remplis le nom et le prénom");
+                            return;
+                        }
+                        adherents.push({nom:nom,prenom:prenom,telephone:telephone,email:email,type:type});
+                        document.getElementsById("nom").value="";
+                        document.getElementsById("prenom").value="";
+                        document.getElementsById("telephone").value="";
+                        document.getElementsById("email").value="";
+                        afficherAdherents();
+                    }
+                    function afficherAdherents(){
+                        let recherche=document.getELementsById("recherche").value/tolowerCase();
+                        let filtre=document.getELementsById("filtreType").value;
+                        let liste=document.getELementsById("liste");
+                        liste.innerhtml="";
+                        for(let a of adherents){
+                            let text=a.nom+""+a.prenom+"-"+a.telephone+"-"+a.email;
+                            if(text.tolowerCase().includes(recherche)){
+                                if(filtre=="Tous"||a.type==filtre){
+                                    let li=document.createElement("li");
+                                    li.textContent=texte+"["+a.type+"]";
+                                    liste.appendChild(li);
+                            }
+                        }
+                    }
+                </script>
+        </body>
+
+    </html>
